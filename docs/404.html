@@ -1,0 +1,773 @@
+<!DOCTYPE html>
+<!--
+  Optional screenshots: upload a folder named "thumbs" next to this file with
+  01.png ... 12.png inside, then change data-thumbs="off" below to "on".
+  With "off" the page makes no image requests and every card uses its CSS block.
+-->
+<html lang="ar" dir="rtl" data-theme="light" data-lang="ar" data-thumbs="off">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>أنسام محمد · بورتفوليو</title>
+<meta name="description" content="أنسام محمد، مطوّرة واجهات أمامية. 12 موقع تسويقي كامل، عربي وإنجليزي، RTL مضبوط، لشركات في مصر والخليج.">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%2324308C'/%3E%3Cpath d='M9 24 16 8.5 23 24' fill='none' stroke='%23fff' stroke-width='2.6' stroke-linejoin='round' stroke-linecap='round'/%3E%3Cpath d='M12.4 18.6h7.2' fill='none' stroke='%23fff' stroke-width='2.2' stroke-linecap='round'/%3E%3C/svg%3E">
+<script>
+(function(){
+  try{
+    var t = localStorage.getItem('ansam.portfolio.theme');
+    if (t === 'dark' || t === 'light') document.documentElement.setAttribute('data-theme', t);
+    var l = localStorage.getItem('ansam.portfolio.lang');
+    if (l === 'en' || l === 'ar') {
+      var r = document.documentElement;
+      r.setAttribute('lang', l);
+      r.setAttribute('dir', l === 'en' ? 'ltr' : 'rtl');
+      r.setAttribute('data-lang', l);
+    }
+  }catch(e){}
+})();
+</script>
+<style>
+  :root{
+    --font-latin: "Inter", "Noto Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
+    --font-ar: "Noto Sans Arabic", "Segoe UI", Tahoma, "Geeza Pro", sans-serif;
+    --font-ar-display: "Noto Kufi Arabic", "Noto Sans Arabic", "Segoe UI", Tahoma, sans-serif;
+    --mono: "JetBrains Mono", "SF Mono", ui-monospace, "DejaVu Sans Mono", Menlo, Consolas, monospace;
+
+    --paper:#F1EFEA;
+    --surface:#FAF8F4;
+    --surface-2:#FFFFFF;
+    --ink:#14151A;
+    --ink-2:#474850;
+    --muted:#6F7079;
+    --line:rgba(20,21,26,.12);
+    --line-2:rgba(20,21,26,.22);
+    --accent:#24308C;
+    --accent-ink:#FFFFFF;
+    --accent-soft:rgba(36,48,140,.08);
+    --shadow:0 1px 2px rgba(20,21,26,.05), 0 18px 40px -26px rgba(20,21,26,.45);
+    --header-bg:rgba(241,239,234,.82);
+    --radius:16px;
+    --maxw:1240px;
+    --pad:clamp(16px, 4vw, 40px);
+  }
+  [data-theme="dark"]{
+    --paper:#0B0C0F;
+    --surface:#14161B;
+    --surface-2:#191C22;
+    --ink:#F2F0EA;
+    --ink-2:#BEBFC7;
+    --muted:#8C8E98;
+    --line:rgba(242,240,234,.14);
+    --line-2:rgba(242,240,234,.28);
+    --accent:#9AA5FF;
+    --accent-ink:#0B0C0F;
+    --accent-soft:rgba(154,165,255,.14);
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 24px 50px -30px rgba(0,0,0,.9);
+    --header-bg:rgba(11,12,15,.82);
+  }
+
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%; text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:var(--font-ar);
+    font-size:16px;
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    -moz-osx-font-smoothing:grayscale;
+  }
+  html[lang="en"] body{font-family:var(--font-latin)}
+  a{color:inherit; text-decoration:none}
+  h1,h2,h3,p,ul,figure{margin:0}
+  ul{list-style:none; padding:0}
+  svg{display:block}
+  img{max-width:100%}
+
+  .wrap{
+    width:100%;
+    max-width:var(--maxw);
+    margin-inline:auto;
+    padding-inline:var(--pad);
+  }
+  .sr-only{
+    position:absolute; width:1px; height:1px; padding:0; margin:-1px;
+    overflow:hidden; clip:rect(0 0 0 0); white-space:nowrap; border:0;
+  }
+
+  /* ---------- header ---------- */
+  .site-header{
+    position:sticky; top:0; z-index:50;
+    background:var(--paper);
+    background:var(--header-bg);
+    -webkit-backdrop-filter:saturate(140%) blur(10px);
+    backdrop-filter:saturate(140%) blur(10px);
+    border-bottom:1px solid var(--line);
+  }
+  .site-header .wrap{
+    display:flex; align-items:center; justify-content:space-between;
+    gap:12px; min-height:60px; padding-block:10px;
+  }
+  .brand{display:flex; align-items:center; gap:10px; min-width:0}
+  .mark{
+    width:32px; height:32px; flex:0 0 32px;
+    display:grid; place-items:center;
+    border-radius:9px;
+    background:var(--accent); color:var(--accent-ink);
+    font-family:var(--font-latin); font-size:13px; font-weight:700; letter-spacing:.02em;
+  }
+  .brand-name{
+    font-family:var(--font-ar-display);
+    font-size:14px; font-weight:700; color:var(--ink);
+    white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+  }
+  html[lang="en"] .brand-name{font-family:var(--font-latin); letter-spacing:-.01em}
+  .controls{display:flex; align-items:center; gap:8px; flex:0 0 auto}
+  .seg{
+    display:flex; align-items:center; gap:2px;
+    padding:3px; border:1px solid var(--line); border-radius:999px;
+    background:var(--surface);
+  }
+  .seg button{
+    appearance:none; border:0; background:transparent; cursor:pointer;
+    font-family:var(--font-latin); font-size:11.5px; font-weight:600;
+    letter-spacing:.08em; color:var(--muted);
+    padding:5px 9px; border-radius:999px; line-height:1;
+    transition:background .2s ease, color .2s ease;
+  }
+  .seg button[aria-pressed="true"]{background:var(--ink); color:var(--paper)}
+  .icon-btn{
+    appearance:none; cursor:pointer;
+    width:34px; height:34px; flex:0 0 34px;
+    display:grid; place-items:center;
+    border:1px solid var(--line); border-radius:999px;
+    background:var(--surface); color:var(--ink);
+    transition:border-color .2s ease, color .2s ease, background .2s ease;
+  }
+  .icon-btn svg{width:16px; height:16px}
+  .icon-btn:hover{border-color:var(--line-2); color:var(--accent)}
+  .icon-btn:focus-visible, .seg button:focus-visible, .card:focus-visible, .btn:focus-visible, .social a:focus-visible{
+    outline:2px solid var(--accent); outline-offset:3px;
+  }
+  .i-sun{display:none}
+  [data-theme="dark"] .i-sun{display:block}
+  [data-theme="dark"] .i-moon{display:none}
+
+  /* ---------- hero ---------- */
+  .hero{position:relative; overflow:hidden; border-bottom:1px solid var(--line)}
+  .hero::before{
+    content:""; position:absolute; inset:0; pointer-events:none;
+    background-image:radial-gradient(var(--line) 1px, transparent 1px);
+    background-size:24px 24px;
+    -webkit-mask-image:radial-gradient(120% 80% at 70% 0%, #000 0%, transparent 72%);
+    mask-image:radial-gradient(120% 80% at 70% 0%, #000 0%, transparent 72%);
+    opacity:.9;
+  }
+  .hero .wrap{position:relative; padding-block:clamp(36px, 7vw, 84px) clamp(32px, 6vw, 72px)}
+  .eyebrow{
+    display:inline-flex; align-items:center; gap:8px;
+    font-family:var(--font-latin); font-size:11px; font-weight:600;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--muted);
+    margin-bottom:clamp(14px, 2.4vw, 22px);
+  }
+  .eyebrow::before{
+    content:""; width:6px; height:6px; border-radius:50%;
+    background:var(--accent); flex:0 0 6px;
+  }
+  .hero-name{display:flex; flex-direction:column; gap:.22em; min-width:0}
+  .nm-ar{
+    font-family:var(--font-ar-display);
+    font-size:clamp(38px, 10.5vw, 86px);
+    line-height:1.08; font-weight:700; letter-spacing:0;
+    overflow-wrap:break-word;
+  }
+  .nm-en{
+    font-family:var(--font-latin);
+    font-size:clamp(11px, 1.5vw, 12.5px);
+    font-weight:600; letter-spacing:.24em; text-transform:uppercase;
+    color:var(--muted);
+  }
+  html[lang="en"] .nm-en{
+    order:-1;
+    font-size:clamp(34px, 9.4vw, 80px);
+    font-weight:650; letter-spacing:-.035em; text-transform:none;
+    color:var(--ink); line-height:1.02;
+    overflow-wrap:break-word;
+  }
+  html[lang="en"] .nm-ar{
+    font-family:var(--font-ar); font-size:clamp(14px, 1.9vw, 17px);
+    font-weight:400; color:var(--muted); letter-spacing:0;
+  }
+  .positioning{
+    max-width:60ch; margin-top:clamp(18px, 3vw, 26px);
+    color:var(--ink-2); font-size:clamp(15px, 1.35vw, 17.5px);
+    line-height:1.85;
+  }
+  html[lang="en"] .positioning{line-height:1.7; max-width:58ch}
+
+  .contacts{display:flex; flex-wrap:wrap; gap:10px; margin-top:clamp(22px, 3.4vw, 32px)}
+  .btn{
+    display:inline-flex; align-items:center; gap:9px;
+    padding:10px 15px; border-radius:999px;
+    border:1px solid var(--line); background:var(--surface);
+    font-size:13.5px; font-weight:500; color:var(--ink);
+    min-width:0; max-width:100%;
+    transition:border-color .2s ease, background .2s ease, color .2s ease, transform .2s ease;
+  }
+  .btn svg{width:16px; height:16px; flex:0 0 16px; color:var(--accent)}
+  .btn span{min-width:0; overflow-wrap:anywhere}
+  .btn:hover{border-color:var(--line-2); background:var(--surface-2)}
+  .btn.primary{background:var(--accent); border-color:var(--accent); color:var(--accent-ink)}
+  .btn.primary svg{color:var(--accent-ink)}
+  .btn.primary:hover{background:var(--accent); border-color:var(--accent); opacity:.92}
+  html[lang="en"] .btn{font-family:var(--font-latin); letter-spacing:.01em}
+
+  /* ---------- section ---------- */
+  .section{padding-block:clamp(34px, 6vw, 64px)}
+  .section-head{
+    display:flex; flex-wrap:wrap; align-items:flex-end; justify-content:space-between;
+    gap:10px 24px; margin-bottom:clamp(18px, 3vw, 30px);
+    padding-bottom:16px; border-bottom:1px solid var(--line);
+  }
+  .section-title{
+    font-family:var(--font-ar-display); font-weight:700;
+    font-size:clamp(21px, 3vw, 30px); line-height:1.3; letter-spacing:0;
+  }
+  html[lang="en"] .section-title{font-family:var(--font-latin); letter-spacing:-.02em; font-weight:650}
+  .section-sub{
+    color:var(--muted); font-size:13.5px; line-height:1.7; max-width:52ch;
+    margin-inline-start:auto; text-align:end;
+  }
+  html[lang="en"] .section-sub{font-family:var(--font-latin)}
+  @media (max-width:700px){
+    .section-sub{text-align:start; margin-inline-start:0}
+  }
+
+  /* ---------- demo note ---------- */
+  .demo-note{
+    display:flex; align-items:flex-start; gap:9px;
+    width:fit-content; max-width:100%;
+    margin:0 0 clamp(16px, 2.4vw, 24px);
+    padding:10px 14px;
+    border:1px solid var(--line); border-radius:12px;
+    background:var(--surface); color:var(--ink-2);
+    font-size:13px; line-height:1.7;
+  }
+  .demo-note::before{
+    content:""; flex:0 0 6px; width:6px; height:6px;
+    border-radius:50%; background:var(--accent);
+    margin-top:.62em;
+  }
+  .demo-note span{min-width:0; overflow-wrap:break-word}
+  html[lang="en"] .demo-note{font-family:var(--font-latin); line-height:1.6}
+
+  /* ---------- grid ---------- */
+  .grid{
+    display:grid; gap:clamp(14px, 1.8vw, 22px);
+    grid-template-columns:repeat(3, minmax(0,1fr));
+  }
+  @media (max-width:1099px){ .grid{grid-template-columns:repeat(2, minmax(0,1fr))} }
+  @media (max-width:699px){ .grid{grid-template-columns:minmax(0,1fr)} }
+
+  .card{
+    display:flex; flex-direction:column; min-width:0;
+    background:var(--surface);
+    border:1px solid var(--line);
+    border-radius:var(--radius);
+    overflow:hidden;
+    transition:transform .25s ease, border-color .25s ease, box-shadow .25s ease, background .25s ease;
+  }
+  .card:hover{transform:translateY(-3px); border-color:var(--line-2); box-shadow:var(--shadow)}
+
+  .thumb{
+    position:relative; display:block; width:100%;
+    aspect-ratio:16 / 10; overflow:hidden;
+    background-color:var(--base, #24308C);
+    background-image:
+      repeating-linear-gradient(135deg, rgba(255,255,255,.06) 0 1px, transparent 1px 10px),
+      radial-gradient(118% 118% at 12% 6%, var(--g1, rgba(255,255,255,.35)), transparent 58%),
+      radial-gradient(96% 96% at 88% 96%, var(--g2, rgba(0,0,0,.35)), transparent 62%);
+    border-bottom:1px solid var(--line);
+  }
+  /* crop marks: drawn in CSS, hidden the moment a real screenshot loads on top */
+  .thumb::before{
+    content:""; position:absolute; inset:10px; z-index:1; pointer-events:none;
+    background-repeat:no-repeat;
+    background-image:
+      linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),
+      linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),
+      linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55)),
+      linear-gradient(rgba(255,255,255,.55),rgba(255,255,255,.55));
+    background-size:16px 1px, 1px 16px, 16px 1px, 1px 16px;
+    background-position:0 0, 0 0, 100% 100%, 100% 100%;
+  }
+  .thumb::after{
+    content:""; position:absolute; inset:0; z-index:3; pointer-events:none;
+    background:linear-gradient(to top, rgba(0,0,0,.24), transparent 48%);
+  }
+  .shot{
+    position:absolute; inset:0; z-index:2;
+    background-size:cover; background-position:center; background-repeat:no-repeat;
+  }
+  .num{
+    position:absolute; z-index:4;
+    top:10px; inset-inline-start:10px;
+    font-family:var(--mono); font-size:10.5px; font-weight:500;
+    letter-spacing:.14em; line-height:1;
+    padding:6px 8px; border-radius:999px;
+    background:rgba(10,11,14,.42); color:#fff;
+    -webkit-backdrop-filter:blur(6px); backdrop-filter:blur(6px);
+    font-variant-numeric:tabular-nums;
+  }
+
+  /* per-project fallback colours */
+  .t1{--base:#0E9E8B; --g1:rgba(133,236,219,.95); --g2:rgba(4,86,78,.95)}
+  .t2{--base:#D9557A; --g1:rgba(255,198,213,.95); --g2:rgba(120,28,60,.95)}
+  .t3{--base:#E19A2E; --g1:rgba(255,222,150,.95); --g2:rgba(140,70,12,.95)}
+  .t4{--base:#2C2F36; --g1:rgba(255,120,74,.85); --g2:rgba(8,9,12,.95)}
+  .t5{--base:#3A6FE0; --g1:rgba(178,206,255,.95); --g2:rgba(18,44,110,.95)}
+  .t6{--base:#B6739A; --g1:rgba(255,214,232,.95); --g2:rgba(94,42,74,.95)}
+  .t7{--base:#6E7B4F; --g1:rgba(210,222,168,.95); --g2:rgba(46,55,28,.95)}
+  .t8{--base:#6B4226; --g1:rgba(208,158,110,.95); --g2:rgba(48,26,12,.95)}
+  .t9{--base:#2F4A6B; --g1:rgba(150,187,224,.95); --g2:rgba(15,29,46,.95)}
+  .t10{--base:#243050; --g1:rgba(186,158,108,.9); --g2:rgba(10,14,26,.95)}
+  .t11{--base:#12707A; --g1:rgba(126,222,218,.95); --g2:rgba(6,42,48,.95)}
+  .t12{--base:#26262A; --g1:rgba(186,188,196,.9); --g2:rgba(6,6,8,.95)}
+
+  .card-body{display:flex; flex-direction:column; gap:7px; padding:15px 16px 16px; min-width:0; flex:1 1 auto}
+  .names{display:flex; align-items:baseline; flex-wrap:wrap; gap:4px 9px; min-width:0}
+  .name-ar{
+    font-family:var(--font-ar-display); font-weight:700;
+    font-size:18px; line-height:1.35; letter-spacing:0; color:var(--ink);
+  }
+  .name-en{
+    font-family:var(--font-latin); font-size:10.5px; font-weight:600;
+    letter-spacing:.16em; text-transform:uppercase; color:var(--muted);
+  }
+  html[lang="en"] .names{align-items:baseline}
+  html[lang="en"] .name-en{
+    order:-1; font-size:17px; font-weight:650; letter-spacing:-.01em;
+    text-transform:none; color:var(--ink); line-height:1.3;
+  }
+  html[lang="en"] .name-ar{
+    font-family:var(--font-ar); font-size:12px; font-weight:400; color:var(--muted);
+  }
+  .industry{
+    font-size:11.5px; font-weight:500; color:var(--muted);
+    letter-spacing:.02em; display:flex; align-items:center; gap:7px;
+  }
+  .industry::before{
+    content:""; width:14px; height:1px; flex:0 0 14px; background:var(--line-2);
+  }
+  html[lang="en"] .industry{font-family:var(--font-latin); letter-spacing:.04em}
+  .desc{
+    font-size:13.5px; line-height:1.75; color:var(--ink-2);
+    overflow-wrap:break-word; flex:1 1 auto;
+  }
+  html[lang="en"] .desc{font-family:var(--font-latin); line-height:1.65}
+  .open{
+    display:inline-flex; align-items:center; gap:6px;
+    margin-top:auto; padding-top:6px;
+    font-size:11.5px; font-weight:600; color:var(--accent);
+  }
+  .open svg{width:13px; height:13px; flex:0 0 13px; transition:transform .25s ease}
+  html[dir="rtl"] .open svg{transform:scaleX(-1)}
+  html[dir="rtl"] .card:hover .open svg{transform:scaleX(-1) translate(2px,-2px)}
+  html[dir="ltr"] .card:hover .open svg{transform:translate(2px,-2px)}
+  html[lang="en"] .open{font-family:var(--font-latin); letter-spacing:.02em}
+
+  /* ---------- includes strip ---------- */
+  .includes{
+    border-block:1px solid var(--line);
+    padding-block:clamp(18px, 3vw, 26px);
+    margin-top:clamp(30px, 5vw, 54px);
+  }
+  .includes-title{
+    font-family:var(--font-latin); font-size:10.5px; font-weight:600;
+    letter-spacing:.2em; text-transform:uppercase; color:var(--muted);
+    margin-bottom:14px;
+  }
+  .includes ul{
+    display:flex; flex-wrap:wrap; gap:10px 26px;
+    justify-content:space-between;
+  }
+  .includes li{
+    display:flex; align-items:center; gap:8px;
+    font-size:13px; color:var(--ink-2); line-height:1.5;
+  }
+  .includes li svg{width:14px; height:14px; flex:0 0 14px; color:var(--accent)}
+  html[lang="en"] .includes li{font-family:var(--font-latin)}
+
+  /* ---------- footer ---------- */
+  .site-footer{padding-block:clamp(26px, 4vw, 40px)}
+  .site-footer .wrap{
+    display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between;
+    gap:14px;
+  }
+  .credit{font-size:13px; color:var(--ink-2)}
+  .credit strong{font-weight:700; color:var(--ink)}
+  html[lang="en"] .credit{font-family:var(--font-latin)}
+  .social{display:flex; align-items:center; gap:8px}
+  .social a{
+    width:34px; height:34px; display:grid; place-items:center;
+    border:1px solid var(--line); border-radius:999px;
+    color:var(--ink-2); background:var(--surface);
+    transition:border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .social a svg{width:16px; height:16px}
+  .social a:hover{border-color:var(--line-2); color:var(--accent); transform:translateY(-1px)}
+
+  @media (max-width:420px){
+    .brand-name{font-size:13px}
+    .seg button{padding:5px 7px}
+    .card-body{padding:14px 14px 15px}
+    .name-ar{font-size:17px}
+    html[lang="en"] .name-en{font-size:16px}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{
+      transition-duration:.001ms !important;
+      animation-duration:.001ms !important;
+      animation-iteration-count:1 !important;
+      scroll-behavior:auto !important;
+    }
+    .card:hover{transform:none}
+    .social a:hover{transform:none}
+  }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="#top">
+      <span class="mark" aria-hidden="true">AM</span>
+      <span class="brand-name" data-ar="أنسام محمد" data-en="Ansam Mohamed">أنسام محمد</span>
+    </a>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Language / اللغة">
+        <button type="button" data-set-lang="ar" aria-pressed="true" lang="en">AR</button>
+        <button type="button" data-set-lang="en" aria-pressed="false" lang="en">EN</button>
+      </div>
+      <button type="button" class="icon-btn" data-toggle-theme>
+        <span class="sr-only" data-ar="تبديل الوضع الليلي أو النهاري" data-en="Toggle light or dark theme">تبديل الوضع الليلي أو النهاري</span>
+        <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20 14.2A8.2 8.2 0 0 1 9.8 4a8.4 8.4 0 1 0 10.2 10.2z"/></svg>
+        <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4"/><path d="M12 2.6v2.2M12 19.2v2.2M2.6 12h2.2M19.2 12h2.2M5.4 5.4l1.6 1.6M17 17l1.6 1.6M18.6 5.4L17 7M7 17l-1.6 1.6"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="top">
+
+  <section class="hero">
+    <div class="wrap">
+      <p class="eyebrow" data-ar="بورتفوليو" data-en="Portfolio">بورتفوليو</p>
+      <h1 class="hero-name">
+        <span class="nm-ar" lang="ar">أنسام محمد</span>
+        <span class="nm-en" lang="en">Ansam Mohamed</span>
+      </h1>
+      <p class="positioning" data-ar="مطوّرة واجهات أمامية أبني مواقع تسويقية سريعة، بالعربي والإنجليزي، ومع RTL مضبوط، لشركات في مصر والخليج." data-en="Frontend developer building fast, bilingual, RTL-correct marketing sites for Egyptian and Gulf businesses.">مطوّرة واجهات أمامية أبني مواقع تسويقية سريعة، بالعربي والإنجليزي، ومع RTL مضبوط، لشركات في مصر والخليج.</p>
+
+      <div class="contacts">
+        <a class="btn primary" href="https://wa.me/201153982442" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 11.7a8.6 8.6 0 0 1-12.8 7.5L3.4 20.6l1.5-4.3a8.6 8.6 0 1 1 15.7-4.6z"/><path d="M9.1 8.7c.2-.4.4-.4.7-.4h.5c.2 0 .3 0 .5.4l.6 1.4c.1.2 0 .3-.1.5l-.5.5c-.1.2-.2.3 0 .6.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5-.1l.6-.6c.2-.2.3-.2.5-.1l1.3.6c.2.1.3.2.3.4 0 .8-.6 1.5-1.4 1.6-.5.1-.9.1-2.2-.5-1.5-.7-2.6-2.1-3.1-2.8-.4-.6-.6-1.2-.6-1.8 0-.6.2-1.1.5-1.5z"/></svg>
+          <span data-ar="واتساب" data-en="WhatsApp">واتساب</span>
+        </a>
+        <a class="btn" href="mailto:ansammohamed93@gmail.com">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.6" y="4.8" width="18.8" height="14.4" rx="3"/><path d="M4.2 7.6 12 13l7.8-5.4"/></svg>
+          <span dir="ltr">ansammohamed93@gmail.com</span>
+        </a>
+        <a class="btn" href="https://www.linkedin.com/in/ansam-mohamed-a21656308" target="_blank" rel="noopener noreferrer">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.8 10.6v6"/><path d="M7.8 7.5v.01"/><path d="M11.9 16.6v-3.4a2.6 2.6 0 0 1 5.2 0v3.4"/></svg>
+          <span>LinkedIn</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="work-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="section-title" id="work-title" data-ar="الأعمال" data-en="The work">الأعمال</h2>
+        <p class="section-sub" data-ar="12 موقع كامل، كل واحد بمجال مختلف وبقسم تفاعلي مصمم على مقاس المجال." data-en="Twelve full builds, each for a different industry, with an interactive section shaped around that industry.">12 موقع كامل، كل واحد بمجال مختلف وبقسم تفاعلي مصمم على مقاس المجال.</p>
+      </div>
+
+      <p class="demo-note"><span data-ar="الـ 12 موقع اللي تحت مشاريع ديمو: أسماء الشركات والبيانات جوّاها (تليفونات وعناوين وأسعار) خيالية، معمولة لعرض التصميم والكود، مش شغل عملاء حقيقيين." data-en="The 12 sites below are concept demos: the business names and their details, phones and addresses included, are fictional. They show design and code, not real client work.">الـ 12 موقع اللي تحت مشاريع ديمو: أسماء الشركات والبيانات جوّاها (تليفونات وعناوين وأسعار) خيالية، معمولة لعرض التصميم والكود، مش شغل عملاء حقيقيين.</span></p>
+
+      <div class="grid">
+
+        <a class="card" href="https://ansammohamed93.github.io/smile-line/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t1" aria-hidden="true"><span class="shot" data-thumb="./thumbs/01.png"></span><span class="num">01</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">سمايل لاين</span>
+              <span class="name-en" lang="en">Smile Line</span>
+            </span>
+            <span class="industry" data-ar="عيادة أسنان" data-en="Dental clinic">عيادة أسنان</span>
+            <span class="desc" data-ar="خريطة أسنان تفاعلية: تضغط على أي ضرس تشوف أشهر حالة له والعلاج المقترح." data-en="An interactive tooth map: pick any tooth to see its most common case and the suggested treatment.">خريطة أسنان تفاعلية: تضغط على أي ضرس تشوف أشهر حالة له والعلاج المقترح.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/lamsa/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t2" aria-hidden="true"><span class="shot" data-thumb="./thumbs/02.png"></span><span class="num">02</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">لمسة</span>
+              <span class="name-en" lang="en">Lamsa</span>
+            </span>
+            <span class="industry" data-ar="صالون شعر" data-en="Hair salon">صالون شعر</span>
+            <span class="desc" data-ar="باني إطلالات: تختار القصة واللون والستايل وتشوف الإطلالة قبل ما تحجز." data-en="A look builder: pick the cut, colour and style and see the whole look before you book.">باني إطلالات: تختار القصة واللون والستايل وتشوف الإطلالة قبل ما تحجز.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/salt-and-lemon/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t3" aria-hidden="true"><span class="shot" data-thumb="./thumbs/03.png"></span><span class="num">03</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">سولت آند ليمون</span>
+              <span class="name-en" lang="en">Salt &amp; Lemon</span>
+            </span>
+            <span class="industry" data-ar="مطعم" data-en="Restaurant">مطعم</span>
+            <span class="desc" data-ar="بوصلة طعم: تسألك أسئلة قصيرة وترشح لك أطباق من المنيو." data-en="A taste compass: a few short questions, then it recommends dishes from the menu.">بوصلة طعم: تسألك أسئلة قصيرة وترشح لك أطباق من المنيو.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/titan/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t4" aria-hidden="true"><span class="shot" data-thumb="./thumbs/04.png"></span><span class="num">04</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">تايتن</span>
+              <span class="name-en" lang="en">Titan</span>
+            </span>
+            <span class="industry" data-ar="جيم" data-en="Gym">جيم</span>
+            <span class="desc" data-ar="باني خطة تمرين أسبوعية: تختار أيامك ومستواك ويطلع لك الجدول كامل." data-en="A weekly training plan builder: pick your days and level, and the whole schedule builds itself.">باني خطة تمرين أسبوعية: تختار أيامك ومستواك ويطلع لك الجدول كامل.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/midad/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t5" aria-hidden="true"><span class="shot" data-thumb="./thumbs/05.png"></span><span class="num">05</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">مداد</span>
+              <span class="name-en" lang="en">Midad</span>
+            </span>
+            <span class="industry" data-ar="مدرسة وحضانة" data-en="School and nursery">مدرسة وحضانة</span>
+            <span class="desc" data-ar="قرص اليوم الدراسي: تسحب العقارب من 7:30 لـ 14:30 وتشوف الحصة في كل وقت." data-en="A school-day clock dial: drag from 7:30 to 14:30 and see which lesson sits at each hour.">قرص اليوم الدراسي: تسحب العقارب من 7:30 لـ 14:30 وتشوف الحصة في كل وقت.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/elara/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t6" aria-hidden="true"><span class="shot" data-thumb="./thumbs/06.png"></span><span class="num">06</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">إيلارا</span>
+              <span class="name-en" lang="en">Elara</span>
+            </span>
+            <span class="industry" data-ar="عيادة جلدية وتجميل" data-en="Dermatology and aesthetics">عيادة جلدية وتجميل</span>
+            <span class="desc" data-ar="محلل بشرة بثلاثة مؤشرات، وكل مؤشر بيغيّر خطة العلاج المعروضة على طول." data-en="A three-meter skin analyzer where every reading changes the treatment plan live.">محلل بشرة بثلاثة مؤشرات، وكل مؤشر بيغيّر خطة العلاج المعروضة على طول.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/ufuq/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t7" aria-hidden="true"><span class="shot" data-thumb="./thumbs/07.png"></span><span class="num">07</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">أُفُق</span>
+              <span class="name-en" lang="en">Ufuq</span>
+            </span>
+            <span class="industry" data-ar="عقارات" data-en="Real estate">عقارات</span>
+            <span class="desc" data-ar="خريطة حي مرسومة باليد، ودبابيس الأسعار بتتفلتر لايف حسب الميزانية ونوع الوحدة وعدد الغرف." data-en="A hand-drawn district map whose price pins filter live by budget, unit type and bedrooms.">خريطة حي مرسومة باليد، ودبابيس الأسعار بتتفلتر لايف حسب الميزانية ونوع الوحدة وعدد الغرف.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/habbah/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t8" aria-hidden="true"><span class="shot" data-thumb="./thumbs/08.png"></span><span class="num">08</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">حَبّة</span>
+              <span class="name-en" lang="en">Habbah</span>
+            </span>
+            <span class="industry" data-ar="كافيه ومخبز" data-en="Coffee shop and bakery">كافيه ومخبز</span>
+            <span class="desc" data-ar="باني بوكس فطار: تختار المكونات والإجمالي بيتحدث فورًا." data-en="A breakfast box builder: choose the items and the total updates as you go.">باني بوكس فطار: تختار المكونات والإجمالي بيتحدث فورًا.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/naseej/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t9" aria-hidden="true"><span class="shot" data-thumb="./thumbs/09.png"></span><span class="num">09</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">نسيج</span>
+              <span class="name-en" lang="en">Naseej</span>
+            </span>
+            <span class="industry" data-ar="متجر ملابس" data-en="Clothing store">متجر ملابس</span>
+            <span class="desc" data-ar="لوحة تنسيق: تجمّع القطع مع بعض وبتشوف درجة تناسق الألوان." data-en="A Look Board outfit builder that scores how well the colours work together.">لوحة تنسيق: تجمّع القطع مع بعض وبتشوف درجة تناسق الألوان.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/mizan/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t10" aria-hidden="true"><span class="shot" data-thumb="./thumbs/10.png"></span><span class="num">10</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">ميزان</span>
+              <span class="name-en" lang="en">Mizan</span>
+            </span>
+            <span class="industry" data-ar="مكتب محاماة" data-en="Law firm">مكتب محاماة</span>
+            <span class="desc" data-ar="ميزان عدالة بيميل: تحط وقائع القضية والميزان بيرجّح أقرب مسار قانوني." data-en="A balance of justice that tilts as you enter the facts of a case, pointing to the likeliest legal route.">ميزان عدالة بيميل: تحط وقائع القضية والميزان بيرجّح أقرب مسار قانوني.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/darb/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t11" aria-hidden="true"><span class="shot" data-thumb="./thumbs/11.png"></span><span class="num">11</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">درب</span>
+              <span class="name-en" lang="en">Darb</span>
+            </span>
+            <span class="industry" data-ar="وكالة سفر" data-en="Travel agency">وكالة سفر</span>
+            <span class="desc" data-ar="مخطط رحلة: تسحب نافذة السفر على منحنى درجات الحرارة على مدار السنة." data-en="A travel-window planner you drag across a year-long temperature curve.">مخطط رحلة: تسحب نافذة السفر على منحنى درجات الحرارة على مدار السنة.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+        <a class="card" href="https://ansammohamed93.github.io/lamha/" target="_blank" rel="noopener noreferrer">
+          <span class="thumb t12" aria-hidden="true"><span class="shot" data-thumb="./thumbs/12.png"></span><span class="num">12</span></span>
+          <span class="card-body">
+            <span class="names">
+              <span class="name-ar" lang="ar">لمحة</span>
+              <span class="name-en" lang="en">Lamha</span>
+            </span>
+            <span class="industry" data-ar="استوديو تصوير" data-en="Photography studio">استوديو تصوير</span>
+            <span class="desc" data-ar="إطار قص بيقفل على قاعدة الأثلاث فوق مشهد حي." data-en="A crop frame that snaps to the rule of thirds over a live scene.">إطار قص بيقفل على قاعدة الأثلاث فوق مشهد حي.</span>
+            <span class="open"><span data-ar="افتح الموقع" data-en="Open the site">افتح الموقع</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M7 17 17 7"/><path d="M9 7h8v8"/></svg></span>
+          </span>
+        </a>
+
+      </div>
+
+      <section class="includes" aria-labelledby="includes-title">
+        <h3 class="includes-title" id="includes-title" data-ar="كل المواقع فيها" data-en="Every site includes">كل المواقع فيها</h3>
+        <ul>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5 11-11"/></svg><span data-ar="عربي أولًا مع RTL وإنجليزي" data-en="Arabic-first RTL and English">عربي أولًا مع RTL وإنجليزي</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5 11-11"/></svg><span data-ar="وضع نهاري وليلي" data-en="Light and dark theme">وضع نهاري وليلي</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5 11-11"/></svg><span data-ar="ريسبونسيف لحد 320 بكسل" data-en="Responsive down to 320px">ريسبونسيف لحد 320 بكسل</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5 11-11"/></svg><span data-ar="من غير أي ملفات خارجية" data-en="No external assets">من غير أي ملفات خارجية</span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4 12.5l5 5 11-11"/></svg><span data-ar="React، كومبوننت لكل فولدر" data-en="React, a component per folder">React، كومبوننت لكل فولدر</span></li>
+        </ul>
+      </section>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p class="credit" data-ar="تصميم وتطوير: Ansam Mohamed" data-en="Designed and developed by Ansam Mohamed">تصميم وتطوير: Ansam Mohamed</p>
+    <div class="social">
+      <a href="https://wa.me/201153982442" target="_blank" rel="noopener noreferrer" aria-label="WhatsApp" title="WhatsApp">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.6 11.7a8.6 8.6 0 0 1-12.8 7.5L3.4 20.6l1.5-4.3a8.6 8.6 0 1 1 15.7-4.6z"/><path d="M9.1 8.7c.2-.4.4-.4.7-.4h.5c.2 0 .3 0 .5.4l.6 1.4c.1.2 0 .3-.1.5l-.5.5c-.1.2-.2.3 0 .6.4.7 1.1 1.4 1.9 1.8.2.1.4.1.5-.1l.6-.6c.2-.2.3-.2.5-.1l1.3.6c.2.1.3.2.3.4 0 .8-.6 1.5-1.4 1.6-.5.1-.9.1-2.2-.5-1.5-.7-2.6-2.1-3.1-2.8-.4-.6-.6-1.2-.6-1.8 0-.6.2-1.1.5-1.5z"/></svg>
+      </a>
+      <a href="mailto:ansammohamed93@gmail.com" aria-label="Email" title="Email">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="2.6" y="4.8" width="18.8" height="14.4" rx="3"/><path d="M4.2 7.6 12 13l7.8-5.4"/></svg>
+      </a>
+      <a href="https://www.linkedin.com/in/ansam-mohamed-a21656308" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="LinkedIn">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7.8 10.6v6"/><path d="M7.8 7.5v.01"/><path d="M11.9 16.6v-3.4a2.6 2.6 0 0 1 5.2 0v3.4"/></svg>
+      </a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  'use strict';
+  var root = document.documentElement;
+  var K_LANG = 'ansam.portfolio.lang';
+  var K_THEME = 'ansam.portfolio.theme';
+  var TITLES = { ar: 'أنسام محمد · بورتفوليو', en: 'Ansam Mohamed · Portfolio' };
+
+  function read(k){
+    try { return localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function write(k, v){
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+
+  function currentLang(){
+    var l = root.getAttribute('data-lang');
+    return l === 'en' ? 'en' : 'ar';
+  }
+  function currentTheme(){
+    var t = root.getAttribute('data-theme');
+    return t === 'dark' ? 'dark' : 'light';
+  }
+
+  function applyLang(lang, persist){
+    lang = lang === 'en' ? 'en' : 'ar';
+    root.setAttribute('lang', lang);
+    root.setAttribute('dir', lang === 'ar' ? 'rtl' : 'ltr');
+    root.setAttribute('data-lang', lang);
+
+    var nodes = document.querySelectorAll('[data-ar]');
+    for (var i = 0; i < nodes.length; i++){
+      var v = nodes[i].getAttribute('data-' + lang);
+      if (v !== null) nodes[i].textContent = v;
+    }
+
+    var langBtns = document.querySelectorAll('[data-set-lang]');
+    for (var j = 0; j < langBtns.length; j++){
+      langBtns[j].setAttribute('aria-pressed', langBtns[j].getAttribute('data-set-lang') === lang ? 'true' : 'false');
+    }
+
+    document.title = TITLES[lang];
+    if (persist) write(K_LANG, lang);
+  }
+
+  function applyTheme(theme, persist){
+    theme = theme === 'dark' ? 'dark' : 'light';
+    root.setAttribute('data-theme', theme);
+    var btn = document.querySelector('[data-toggle-theme]');
+    if (btn) btn.setAttribute('aria-pressed', theme === 'dark' ? 'true' : 'false');
+    if (persist) write(K_THEME, theme);
+  }
+
+  function applyThumbs(){
+    if (root.getAttribute('data-thumbs') !== 'on') return;
+    var shots = document.querySelectorAll('.shot[data-thumb]');
+    for (var k = 0; k < shots.length; k++){
+      shots[k].style.backgroundImage = "url('" + shots[k].getAttribute('data-thumb') + "')";
+    }
+  }
+
+  applyLang(currentLang(), false);
+  applyTheme(currentTheme(), false);
+  applyThumbs();
+
+  document.addEventListener('click', function(e){
+    var langBtn = e.target.closest ? e.target.closest('[data-set-lang]') : null;
+    if (langBtn){
+      applyLang(langBtn.getAttribute('data-set-lang'), true);
+      return;
+    }
+    var themeBtn = e.target.closest ? e.target.closest('[data-toggle-theme]') : null;
+    if (themeBtn){
+      applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+      return;
+    }
+  });
+})();
+</script>
+</body>
+</html>
